@@ -1,0 +1,343 @@
+# xDFSNamespaceRoot
+
+## Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Path** | Key | String | Specifies a path for the root of a DFS namespace. ||
+| **TargetPath** | Key | String | Specifies a path for a root target of the DFS namespace. ||
+| **Ensure** | Required | String | Specifies if the DFS Namespace root should exist. |Present, Absent|
+| **Type** | Required | String | Specifies the type of a DFS namespace as a Type object. |Standalone, DomainV1, DomainV2|
+| **Description** | Write | String | The description of the DFS Namespace. ||
+| **EnableSiteCosting** | Write | Boolean | Indicates whether a DFS namespace uses cost-based selection. ||
+| **EnableInsiteReferrals** | Write | Boolean | Indicates whether a DFS namespace server provides a client only with referrals that are in the same site as the client. ||
+| **EnableAccessBasedEnumeration** | Write | Boolean | Indicates whether a DFS namespace uses access-based enumeration. ||
+| **EnableRootScalability** | Write | Boolean | Indicates whether a DFS namespace uses root scalability mode. ||
+| **EnableTargetFailback** | Write | Boolean | Indicates whether a DFS namespace uses target failback. ||
+| **ReferralPriorityClass** | Write | String | Specifies the target priority class for a DFS namespace root. |Global-High, SiteCost-High, SiteCost-Normal, SiteCost-Low, Global-Low|
+| **ReferralPriorityRank** | Write | Uint32 | Specifies the priority rank, as an integer, for a root target of the DFS namespace. ||
+| **TimeToLiveSec** | Write | Uint32 | Specifies a TTL interval, in seconds, for referrals. ||
+| **State** | Read | String |  ||
+
+## Description
+
+This resource is used to create, edit or remove standalone or domain based DFS
+namespaces. When the server is the last server in the namespace, the namespace
+itself will be removed.
+
+## Examples
+
+### Example 1
+
+Create an AD Domain V2 based DFS namespace called software in the domain contoso.com with
+a three targets on the servers ca-fileserver, ma-fileserver and ny-fileserver. It also
+creates a IT folder in each namespace.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost',
+
+        [Parameter()]
+        [PSCredential]
+        $Credential
+    )
+
+    Import-DscResource -ModuleName 'xDFS'
+
+    Node $NodeName
+    {
+        
+            Install the Prerequisite features first
+            Requires Windows Server 2012 R2 Full install
+        
+        WindowsFeature RSATDFSMgmtConInstall
+        {
+            Ensure = 'Present'
+            Name = 'RSAT-DFS-Mgmt-Con'
+        }
+
+        WindowsFeature DFS
+        {
+            Name = 'FS-DFS-Namespace'
+            Ensure = 'Present'
+        }
+
+       # Configure the namespace
+        xDFSNamespaceRoot DFSNamespaceRoot_Domain_Software_CA
+        {
+            Path                 = '\\contoso.com\software'
+            TargetPath           = '\\ca-fileserver\software'
+            Ensure               = 'Present'
+            Type                 = 'DomainV2'
+            Description          = 'AD Domain based DFS namespace for storing software installers'
+            PsDscRunAsCredential = $Credential
+        } # End of DFSNamespaceRoot Resource
+
+        xDFSNamespaceRoot DFSNamespaceRoot_Domain_Software_MA
+        {
+            Path                 = '\\contoso.com\software'
+            TargetPath           = '\\ma-fileserver\software'
+            Ensure               = 'Present'
+            Type                 = 'DomainV2'
+            Description          = 'AD Domain based DFS namespace for storing software installers'
+            PsDscRunAsCredential = $Credential
+        } # End of DFSNamespaceRoot Resource
+
+        xDFSNamespaceRoot DFSNamespaceRoot_Domain_Software_NY
+        {
+            Path                 = '\\contoso.com\software'
+            TargetPath           = '\\ny-fileserver\software'
+            Ensure               = 'Present'
+            Type                 = 'DomainV2'
+            Description          = 'AD Domain based DFS namespace for storing software installers'
+            PsDscRunAsCredential = $Credential
+        } # End of DFSNamespaceRoot Resource
+
+        # Configure the namespace folders
+        xDFSNamespaceFolder DFSNamespaceFolder_Domain_SoftwareIT_CA
+        {
+            Path                 = '\\contoso.com\software\it'
+            TargetPath           = '\\ca-fileserver\it'
+            Ensure               = 'Present'
+            Description          = 'AD Domain based DFS namespace for storing IT specific software installers'
+            PsDscRunAsCredential = $Credential
+        } # End of xDFSNamespaceFolder Resource
+
+        xDFSNamespaceFolder DFSNamespaceFolder_Domain_SoftwareIT_MA
+        {
+            Path                 = '\\contoso.com\software\it'
+            TargetPath           = '\\ma-fileserver\it'
+            Ensure               = 'Present'
+            Description          = 'AD Domain based DFS namespace for storing IT specific software installers'
+            PsDscRunAsCredential = $Credential
+        } # End of xDFSNamespaceFolder Resource
+
+        xDFSNamespaceFolder DFSNamespaceFolder_Domain_SoftwareIT_NY
+        {
+            Path                 = '\\contoso.com\software\it'
+            TargetPath           = '\\ny-fileserver\it'
+            Ensure               = 'Present'
+            Description          = 'AD Domain based DFS namespace for storing IT specific software installers'
+            PsDscRunAsCredential = $Credential
+        } # End of xDFSNamespaceFolder Resource
+    }
+}
+````
+
+### Example 2
+
+Create an AD Domain V2 based DFS namespace called departments in the domain contoso.com
+with a single root target on the computer fs_1. Two sub-folders are defined under the
+departments folder with targets that direct to shares on servers fs_3 and fs_8.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost',
+
+        [Parameter()]
+        [PSCredential]
+        $Credential
+    )
+
+    Import-DscResource -ModuleName 'xDFS'
+
+    Node $NodeName
+    {
+        
+            Install the Prerequisite features first
+            Requires Windows Server 2012 R2 Full install
+        
+        WindowsFeature RSATDFSMgmtConInstall
+        {
+            Ensure = 'Present'
+            Name = 'RSAT-DFS-Mgmt-Con'
+        }
+
+        WindowsFeature DFS
+        {
+            Name = 'FS-DFS-Namespace'
+            Ensure = 'Present'
+        }
+
+        # Configure the namespace
+        xDFSNamespaceRoot DFSNamespaceRoot_Domain_Departments
+        {
+            Path                 = '\\contoso.com\departments'
+            TargetPath           = '\\fs_1\departments'
+            Ensure               = 'Present'
+            Type                 = 'DomainV2'
+            Description          = 'AD Domain based DFS namespace for storing departmental files'
+            TimeToLiveSec        = 600
+            PsDscRunAsCredential = $Credential
+        } # End of DFSNamespaceRoot Resource
+
+        # Configure the namespace folders
+        xDFSNamespaceFolder DFSNamespaceFolder_Domain_Finance
+        {
+            Path                 = '\\contoso.com\departments\finance'
+            TargetPath           = '\\fs_3\Finance'
+            Ensure               = 'Present'
+            Description          = 'AD Domain based DFS namespace folder for storing finance files'
+            TimeToLiveSec        = 600
+            PsDscRunAsCredential = $Credential
+        } # End of xDFSNamespaceFolder Resource
+
+        xDFSNamespaceFolder DFSNamespaceFolder_Domain_Management
+        {
+            Path                 = '\\contoso.com\departments\management'
+            TargetPath           = '\\fs_8\Management'
+            Ensure               = 'Present'
+            Description          = 'AD Domain based DFS namespace folder for storing management files'
+            TimeToLiveSec        = 600
+            PsDscRunAsCredential = $Credential
+        } # End of xDFSNamespaceFolder Resource
+    }
+}
+````
+
+### Example 3
+
+Create a standalone DFS namespace using FQDN called public on the server
+fileserver1.contoso.com. A sub-folder called brochures is also created in
+this namespace that targets the \\fileserver2.contoso.com\brochures share.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost',
+
+        [Parameter()]
+        [PSCredential]
+        $Credential
+    )
+
+    Import-DscResource -ModuleName 'xDFS'
+
+    Node $NodeName
+    {
+        
+            Install the Prerequisite features first
+            Requires Windows Server 2012 R2 Full install
+        
+        WindowsFeature RSATDFSMgmtConInstall
+        {
+            Ensure = 'Present'
+            Name = 'RSAT-DFS-Mgmt-Con'
+        }
+
+        WindowsFeature DFS
+        {
+            Name = 'FS-DFS-Namespace'
+            Ensure = 'Present'
+        }
+
+        # Configure the namespace server
+        xDFSNamespaceServerConfiguration DFSNamespaceConfig
+        {
+            IsSingleInstance          = 'Yes'
+            UseFQDN                   = $true
+            PsDscRunAsCredential      = $Credential
+        } # End of xDFSNamespaceServerConfiguration Resource
+
+        # Configure the namespace
+        xDFSNamespaceRoot DFSNamespaceRoot_Standalone_Public
+        {
+            Path                 = '\\fileserver1.contoso.com\public'
+            TargetPath           = '\\fileserver1.contoso.com\public'
+            Ensure               = 'Present'
+            Type                 = 'Standalone'
+            Description          = 'Standalone DFS namespace for storing public files'
+            PsDscRunAsCredential = $Credential
+        } # End of DFSNamespaceRoot Resource
+
+        # Configure the namespace folder
+        xDFSNamespaceFolder DFSNamespaceFolder_Standalone_PublicBrochures
+        {
+            Path                 = '\\fileserver1.contoso.com\public\brochures'
+            TargetPath           = '\\fileserver2.contoso.com\brochures'
+            Ensure               = 'Present'
+            Description          = 'Standalone DFS namespace for storing public brochure files'
+            PsDscRunAsCredential = $Credential
+        } # End of DFSNamespaceFolder Resource
+    }
+}
+````
+
+### Example 4
+
+Create a standalone DFS namespace called public on the server fileserver1. A namespace
+folder called brochures is also created in this namespace that targets the
+\\fileserver2\brochures share.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost',
+
+        [Parameter()]
+        [PSCredential]
+        $Credential
+    )
+
+    Import-DscResource -ModuleName 'xDFS'
+
+    Node $NodeName
+    {
+        
+            Install the Prerequisite features first
+            Requires Windows Server 2012 R2 Full install
+        
+        WindowsFeature RSATDFSMgmtConInstall
+        {
+            Ensure = 'Present'
+            Name = 'RSAT-DFS-Mgmt-Con'
+        }
+
+        WindowsFeature DFS
+        {
+            Name = 'FS-DFS-Namespace'
+            Ensure = 'Present'
+        }
+
+        # Configure the namespace
+        xDFSNamespaceRoot DFSNamespaceRoot_Standalone_Public
+        {
+            Path                 = '\\fileserver1\public'
+            TargetPath           = '\\fileserver1\public'
+            Ensure               = 'Present'
+            Type                 = 'Standalone'
+            Description          = 'Standalone DFS namespace for storing public files'
+            PsDscRunAsCredential = $Credential
+        } # End of DFSNamespaceRoot Resource
+
+        # Configure the namespace folder
+        xDFSNamespaceFolder DFSNamespaceFolder_Standalone_PublicBrochures
+        {
+            Path                 = '\\fileserver1\public\brochures'
+            TargetPath           = '\\fileserver2\brochures'
+            Ensure               = 'Present'
+            Description          = 'Standalone DFS namespace for storing public brochure files'
+            PsDscRunAsCredential = $Credential
+        } # End of DFSNamespaceFolder Resource
+    }
+}
+````
+
