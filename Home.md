@@ -20,7 +20,7 @@ run the following command:
     Find-Module -Name xDFS -Repository PSGallery | Install-Module
 
 To confirm installation, run the below command and ensure you see the xDFS
-DSC resoures available:
+DSC resources available:
 
     Get-DscResource -Module xDFS
 
