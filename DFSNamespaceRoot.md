@@ -1,3 +1,5 @@
+﻿# DFSNamespaceRoot
+
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -45,7 +47,7 @@ Configuration Example
         $Credential
     )
 
-    Import-DscResource -ModuleName 'xDFS'
+    Import-DscResource -ModuleName 'DFSDsc'
 
     Node $NodeName
     {
@@ -66,7 +68,7 @@ Configuration Example
         }
 
        # Configure the namespace
-        xDFSNamespaceRoot DFSNamespaceRoot_Domain_Software_CA
+        DFSNamespaceRoot DFSNamespaceRoot_Domain_Software_CA
         {
             Path                 = '\\contoso.com\software'
             TargetPath           = '\\ca-fileserver\software'
@@ -76,7 +78,7 @@ Configuration Example
             PsDscRunAsCredential = $Credential
         } # End of DFSNamespaceRoot Resource
 
-        xDFSNamespaceRoot DFSNamespaceRoot_Domain_Software_MA
+        DFSNamespaceRoot DFSNamespaceRoot_Domain_Software_MA
         {
             Path                 = '\\contoso.com\software'
             TargetPath           = '\\ma-fileserver\software'
@@ -86,7 +88,7 @@ Configuration Example
             PsDscRunAsCredential = $Credential
         } # End of DFSNamespaceRoot Resource
 
-        xDFSNamespaceRoot DFSNamespaceRoot_Domain_Software_NY
+        DFSNamespaceRoot DFSNamespaceRoot_Domain_Software_NY
         {
             Path                 = '\\contoso.com\software'
             TargetPath           = '\\ny-fileserver\software'
@@ -97,32 +99,32 @@ Configuration Example
         } # End of DFSNamespaceRoot Resource
 
         # Configure the namespace folders
-        xDFSNamespaceFolder DFSNamespaceFolder_Domain_SoftwareIT_CA
+        DFSNamespaceFolder DFSNamespaceFolder_Domain_SoftwareIT_CA
         {
             Path                 = '\\contoso.com\software\it'
             TargetPath           = '\\ca-fileserver\it'
             Ensure               = 'Present'
             Description          = 'AD Domain based DFS namespace for storing IT specific software installers'
             PsDscRunAsCredential = $Credential
-        } # End of xDFSNamespaceFolder Resource
+        } # End of DFSNamespaceFolder Resource
 
-        xDFSNamespaceFolder DFSNamespaceFolder_Domain_SoftwareIT_MA
+        DFSNamespaceFolder DFSNamespaceFolder_Domain_SoftwareIT_MA
         {
             Path                 = '\\contoso.com\software\it'
             TargetPath           = '\\ma-fileserver\it'
             Ensure               = 'Present'
             Description          = 'AD Domain based DFS namespace for storing IT specific software installers'
             PsDscRunAsCredential = $Credential
-        } # End of xDFSNamespaceFolder Resource
+        } # End of DFSNamespaceFolder Resource
 
-        xDFSNamespaceFolder DFSNamespaceFolder_Domain_SoftwareIT_NY
+        DFSNamespaceFolder DFSNamespaceFolder_Domain_SoftwareIT_NY
         {
             Path                 = '\\contoso.com\software\it'
             TargetPath           = '\\ny-fileserver\it'
             Ensure               = 'Present'
             Description          = 'AD Domain based DFS namespace for storing IT specific software installers'
             PsDscRunAsCredential = $Credential
-        } # End of xDFSNamespaceFolder Resource
+        } # End of DFSNamespaceFolder Resource
     }
 }
 ````
@@ -147,7 +149,7 @@ Configuration Example
         $Credential
     )
 
-    Import-DscResource -ModuleName 'xDFS'
+    Import-DscResource -ModuleName 'DFSDsc'
 
     Node $NodeName
     {
@@ -168,7 +170,7 @@ Configuration Example
         }
 
         # Configure the namespace
-        xDFSNamespaceRoot DFSNamespaceRoot_Domain_Departments
+        DFSNamespaceRoot DFSNamespaceRoot_Domain_Departments
         {
             Path                 = '\\contoso.com\departments'
             TargetPath           = '\\fs_1\departments'
@@ -180,7 +182,7 @@ Configuration Example
         } # End of DFSNamespaceRoot Resource
 
         # Configure the namespace folders
-        xDFSNamespaceFolder DFSNamespaceFolder_Domain_Finance
+        DFSNamespaceFolder DFSNamespaceFolder_Domain_Finance
         {
             Path                 = '\\contoso.com\departments\finance'
             TargetPath           = '\\fs_3\Finance'
@@ -188,9 +190,9 @@ Configuration Example
             Description          = 'AD Domain based DFS namespace folder for storing finance files'
             TimeToLiveSec        = 600
             PsDscRunAsCredential = $Credential
-        } # End of xDFSNamespaceFolder Resource
+        } # End of DFSNamespaceFolder Resource
 
-        xDFSNamespaceFolder DFSNamespaceFolder_Domain_Management
+        DFSNamespaceFolder DFSNamespaceFolder_Domain_Management
         {
             Path                 = '\\contoso.com\departments\management'
             TargetPath           = '\\fs_8\Management'
@@ -198,7 +200,7 @@ Configuration Example
             Description          = 'AD Domain based DFS namespace folder for storing management files'
             TimeToLiveSec        = 600
             PsDscRunAsCredential = $Credential
-        } # End of xDFSNamespaceFolder Resource
+        } # End of DFSNamespaceFolder Resource
     }
 }
 ````
@@ -223,7 +225,7 @@ Configuration Example
         $Credential
     )
 
-    Import-DscResource -ModuleName 'xDFS'
+    Import-DscResource -ModuleName 'DFSDsc'
 
     Node $NodeName
     {
@@ -244,15 +246,15 @@ Configuration Example
         }
 
         # Configure the namespace server
-        xDFSNamespaceServerConfiguration DFSNamespaceConfig
+        DFSNamespaceServerConfiguration DFSNamespaceConfig
         {
             IsSingleInstance          = 'Yes'
             UseFQDN                   = $true
             PsDscRunAsCredential      = $Credential
-        } # End of xDFSNamespaceServerConfiguration Resource
+        } # End of DFSNamespaceServerConfiguration Resource
 
         # Configure the namespace
-        xDFSNamespaceRoot DFSNamespaceRoot_Standalone_Public
+        DFSNamespaceRoot DFSNamespaceRoot_Standalone_Public
         {
             Path                 = '\\fileserver1.contoso.com\public'
             TargetPath           = '\\fileserver1.contoso.com\public'
@@ -263,7 +265,7 @@ Configuration Example
         } # End of DFSNamespaceRoot Resource
 
         # Configure the namespace folder
-        xDFSNamespaceFolder DFSNamespaceFolder_Standalone_PublicBrochures
+        DFSNamespaceFolder DFSNamespaceFolder_Standalone_PublicBrochures
         {
             Path                 = '\\fileserver1.contoso.com\public\brochures'
             TargetPath           = '\\fileserver2.contoso.com\brochures'
@@ -295,7 +297,7 @@ Configuration Example
         $Credential
     )
 
-    Import-DscResource -ModuleName 'xDFS'
+    Import-DscResource -ModuleName 'DFSDsc'
 
     Node $NodeName
     {
@@ -316,7 +318,7 @@ Configuration Example
         }
 
         # Configure the namespace
-        xDFSNamespaceRoot DFSNamespaceRoot_Standalone_Public
+        DFSNamespaceRoot DFSNamespaceRoot_Standalone_Public
         {
             Path                 = '\\fileserver1\public'
             TargetPath           = '\\fileserver1\public'
@@ -327,7 +329,7 @@ Configuration Example
         } # End of DFSNamespaceRoot Resource
 
         # Configure the namespace folder
-        xDFSNamespaceFolder DFSNamespaceFolder_Standalone_PublicBrochures
+        DFSNamespaceFolder DFSNamespaceFolder_Standalone_PublicBrochures
         {
             Path                 = '\\fileserver1\public\brochures'
             TargetPath           = '\\fileserver2\brochures'

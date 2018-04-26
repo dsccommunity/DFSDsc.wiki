@@ -1,21 +1,29 @@
+﻿# DFSReplicationGroupFolder
+
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **GroupName** | Key | String | The name of the DFS Replication Group. ||
-| **Ensure** | Required | String | Specifies whether the DSF Replication Group should exist. |Present, Absent|
-| **Description** | Write | String | A description for the DFS Replication Group. ||
-| **Members** | Write | String[] | A list of computers that are members of this Replication Group. These can be specified using either the ComputerName or FQDN name for each member. If an FQDN name is used and the DomainName parameter is set, the FQDN domain name must match. ||
-| **Folders** | Write | String[] | A list of folders that are replicated in this Replication Group. ||
-| **Topology** | Write | String | This allows a replication topology to assign to the Replication Group. It defaults to Manual, which will not automatically create a topology. If set to Fullmesh, a full mesh topology between all members will be created. |Fullmesh, Manual|
-| **ContentPaths** | Write | String[] | An array of DFS Replication Group Content Paths to use for each of the Folders. This can have one entry for each Folder in the Folders parameter and should be set in th same order. If any entry is not blank then the Content Paths will need to be set manually by using the xDFSReplicationGroupMembership resource. ||
-| **DomainName** | Write | String | The AD domain the Replication Group should created in. ||
+| **FolderName** | Key | String | The name of the DFS Replication Group Folder. ||
+| **Description** | Write | String | A description for the DFS Replication Group Folder. ||
+| **FilenameToExclude** | Write | String[] | An array of file names to exclude from replication. ||
+| **DirectoryNameToExclude** | Write | String[] | An array of directory names to exclude from replication. ||
+| **DfsnPath** | Write | String | The DFS Namespace Path to this Replication Group folder is mapped to. This does NOT create the Namespace folders, it only sets the name in the folder object. ||
+| **DomainName** | Write | String | The name of the AD Domain the DFS Replication Group Folder will be in. ||
 
 ## Description
 
-This resource is used to create, edit or remove DFS Replication Groups. If used
-to create a Replication Group it should be combined with the
-xDFSReplicationGroupMembership resources.
+This resource is used to configure DFS Replication Group folders.
+This is an optional resource, and only needs to be used if any of the following
+folder properties need to be set:
+
+- Description
+- FilenameToExclude
+- DirectoryNameToExclude
+
+In most cases just setting the Folders property in the DFSReplicationGroup
+resource will be acceptable.
 
 ## Examples
 
@@ -40,7 +48,7 @@ Configuration Example
         $Credential
     )
 
-    Import-DscResource -Module xDFS
+    Import-DscResource -Module DFSDsc
 
     Node $NodeName
     {
@@ -55,7 +63,7 @@ Configuration Example
         }
 
         # Configure the Replication Group
-        xDFSReplicationGroup RGPublic
+        DFSReplicationGroup RGPublic
         {
             GroupName = 'Public'
             Description = 'Public files for use by all departments'
@@ -67,17 +75,17 @@ Configuration Example
             DependsOn = '[WindowsFeature]RSATDFSMgmtConInstall'
         } # End of RGPublic Resource
 
-        xDFSReplicationGroupFolder RGSoftwareFolder
+        DFSReplicationGroupFolder RGSoftwareFolder
         {
             GroupName = 'Public'
             FolderName = 'Software'
             Description = 'DFS Share for storing software installers'
             DirectoryNameToExclude = 'Temp'
             PSDSCRunAsCredential = $Credential
-            DependsOn = '[xDFSReplicationGroup]RGPublic'
+            DependsOn = '[DFSReplicationGroup]RGPublic'
         } # End of RGPublic Resource
 
-        xDFSReplicationGroupMembership RGPublicSoftwareFS1
+        DFSReplicationGroupMembership RGPublicSoftwareFS1
         {
             GroupName = 'Public'
             FolderName = 'Software'
@@ -85,75 +93,23 @@ Configuration Example
             ContentPath = 'd:\Public\Software'
             PrimaryMember = $true
             PSDSCRunAsCredential = $Credential
-            DependsOn = '[xDFSReplicationGroupFolder]RGSoftwareFolder'
+            DependsOn = '[DFSReplicationGroupFolder]RGSoftwareFolder'
         } # End of RGPublicSoftwareFS1 Resource
 
-        xDFSReplicationGroupMembership RGPublicSoftwareFS2
+        DFSReplicationGroupMembership RGPublicSoftwareFS2
         {
             GroupName = 'Public'
             FolderName = 'Software'
             ComputerName = 'FileServer2'
             ContentPath = 'e:\Data\Public\Software'
             PSDSCRunAsCredential = $Credential
-            DependsOn = '[xDFSReplicationGroupFolder]RGSoftwareFolder'
+            DependsOn = '[DFSReplicationGroupFolder]RGSoftwareFolder'
         } # End of RGPublicSoftwareFS2 Resource
     } # End of Node
 } # End of Configuration
 ````
 
 ### Example 2
-
-Create a DFS Replication Group called Public containing two members, FileServer1
-and FileServer2. The Replication Group contains two folders called Software and Misc.
-An automatic Full Mesh connection topology will be assigned. The Content Paths for each
-folder and member will be set to 'd:\public\software' and 'd:\public\misc' respectively.
-
-````powershell
-Configuration Example
-{
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
-        [Parameter()]
-        [PSCredential]
-        $Credential
-    )
-
-    Import-DscResource -Module xDFS
-
-    Node $NodeName
-    {
-        
-            Install the Prerequisite features first
-            Requires Windows Server 2012 R2 Full install
-        
-        WindowsFeature RSATDFSMgmtConInstall
-        {
-            Ensure = 'Present'
-            Name = 'RSAT-DFS-Mgmt-Con'
-        }
-
-        # Configure the Replication Group
-        xDFSReplicationGroup RGPublic
-        {
-            GroupName = 'Public'
-            Description = 'Public files for use by all departments'
-            Ensure = 'Present'
-            Members = 'FileServer1','FileServer2'
-            Folders = 'Software','Misc'
-            Topology = 'Fullmesh'
-            ContentPaths = 'd:\public\software','d:\public\misc'
-            PSDSCRunAsCredential = $Credential
-            DependsOn = '[WindowsFeature]RSATDFSMgmtConInstall'
-        } # End of RGPublic Resource
-    } # End of Node
-} # End of Configuration
-````
-
-### Example 3
 
 Create a DFS Replication Group called Public containing two members, FileServer1 and
 FileServer2. The Replication Group contains a single folder called Software. A description
@@ -175,7 +131,7 @@ Configuration Example
         $Credential
     )
 
-    Import-DscResource -Module xDFS
+    Import-DscResource -Module DFSDsc
 
     Node $NodeName
     {
@@ -190,7 +146,7 @@ Configuration Example
         }
 
         # Configure the Replication Group
-        xDFSReplicationGroup RGPublic
+        DFSReplicationGroup RGPublic
         {
             GroupName = 'Public'
             Description = 'Public files for use by all departments'
@@ -201,35 +157,35 @@ Configuration Example
             DependsOn = '[WindowsFeature]RSATDFSMgmtConInstall'
         } # End of RGPublic Resource
 
-        xDFSReplicationGroupConnection RGPublicC1
+        DFSReplicationGroupConnection RGPublicC1
         {
             GroupName = 'Public'
             Ensure = 'Present'
             SourceComputerName = 'FileServer1.contoso.com'
             DestinationComputerName = 'FileServer2.contoso.com'
             PSDSCRunAsCredential = $Credential
-        } # End of xDFSReplicationGroupConnection Resource
+        } # End of DFSReplicationGroupConnection Resource
 
-        xDFSReplicationGroupConnection RGPublicC2
+        DFSReplicationGroupConnection RGPublicC2
         {
             GroupName = 'Public'
             Ensure = 'Present'
             SourceComputerName = 'FileServer2.contoso.com'
             DestinationComputerName = 'FileServer1.contoso.com'
             PSDSCRunAsCredential = $Credential
-        } # End of xDFSReplicationGroupConnection Resource
+        } # End of DFSReplicationGroupConnection Resource
 
-        xDFSReplicationGroupFolder RGSoftwareFolder
+        DFSReplicationGroupFolder RGSoftwareFolder
         {
             GroupName = 'Public'
             FolderName = 'Software'
             Description = 'DFS Share for storing software installers'
             DirectoryNameToExclude = 'Temp'
             PSDSCRunAsCredential = $Credential
-            DependsOn = '[xDFSReplicationGroup]RGPublic'
+            DependsOn = '[DFSReplicationGroup]RGPublic'
         } # End of RGPublic Resource
 
-        xDFSReplicationGroupMembership RGPublicSoftwareFS1
+        DFSReplicationGroupMembership RGPublicSoftwareFS1
         {
             GroupName = 'Public'
             FolderName = 'Software'
@@ -237,17 +193,17 @@ Configuration Example
             ContentPath = 'd:\Public\Software'
             PrimaryMember = $true
             PSDSCRunAsCredential = $Credential
-            DependsOn = '[xDFSReplicationGroupFolder]RGSoftwareFolder'
+            DependsOn = '[DFSReplicationGroupFolder]RGSoftwareFolder'
         } # End of RGPublicSoftwareFS1 Resource
 
-        xDFSReplicationGroupMembership RGPublicSoftwareFS2
+        DFSReplicationGroupMembership RGPublicSoftwareFS2
         {
             GroupName = 'Public'
             FolderName = 'Software'
             ComputerName = 'FileServer2.contoso.com'
             ContentPath = 'e:\Data\Public\Software'
             PSDSCRunAsCredential = $Credential
-            DependsOn = '[xDFSReplicationGroupFolder]RGSoftwareFolder'
+            DependsOn = '[DFSReplicationGroupFolder]RGSoftwareFolder'
         } # End of RGPublicSoftwareFS2 Resource
     } # End of Node
 } # End of Configuration
