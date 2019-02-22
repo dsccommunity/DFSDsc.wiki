@@ -22,15 +22,11 @@ Create a standalone DFS namespace using FQDN called public on the server
 fileserver1.contoso.com. A namespace folder called brochures is also created in this
 namespace that targets the \\fileserver2.contoso.com\brochures share.
 
-````powershell
-Configuration Example
+```powershell
+Configuration DFSNamespaceServerConfiguration_Standalone_FQDN_Config
 {
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter()]
         [PSCredential]
         $Credential
@@ -38,12 +34,12 @@ Configuration Example
 
     Import-DscResource -ModuleName 'DFSDsc'
 
-    Node $NodeName
+    Node localhost
     {
-        
+        <#
             Install the Prerequisite features first
             Requires Windows Server 2012 R2 Full install
-        
+        #>
         WindowsFeature RSATDFSMgmtConInstall
         {
             Ensure = 'Present'
@@ -86,5 +82,5 @@ Configuration Example
         } # End of DFSNamespaceFolder Resource
     }
 }
-````
+```
 

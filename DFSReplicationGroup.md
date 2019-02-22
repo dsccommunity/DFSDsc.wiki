@@ -28,15 +28,11 @@ FileServer2. The Replication Group contains a single folder called Software. A d
 will be set on the Software folder and it will be set to exclude the directory Temp from
 replication. An automatic fullmesh topology is assigned to the replication group connections.
 
-````powershell
-Configuration Example
+```powershell
+Configuration DFSReplicationGroup_FullMesh_Config
 {
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter()]
         [PSCredential]
         $Credential
@@ -44,12 +40,12 @@ Configuration Example
 
     Import-DscResource -Module DFSDsc
 
-    Node $NodeName
+    Node localhost
     {
-        
+        <#
             Install the Prerequisite features first
             Requires Windows Server 2012 R2 Full install
-        
+        #>
         WindowsFeature RSATDFSMgmtConInstall
         {
             Ensure = 'Present'
@@ -101,7 +97,7 @@ Configuration Example
         } # End of RGPublicSoftwareFS2 Resource
     } # End of Node
 } # End of Configuration
-````
+```
 
 ### Example 2
 
@@ -110,15 +106,11 @@ and FileServer2. The Replication Group contains two folders called Software and 
 An automatic Full Mesh connection topology will be assigned. The Content Paths for each
 folder and member will be set to 'd:\public\software' and 'd:\public\misc' respectively.
 
-````powershell
-Configuration Example
+```powershell
+Configuration DFSReplicationGroup_Simple_Config
 {
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter()]
         [PSCredential]
         $Credential
@@ -126,12 +118,12 @@ Configuration Example
 
     Import-DscResource -Module DFSDsc
 
-    Node $NodeName
+    Node localhost
     {
-        
+        <#
             Install the Prerequisite features first
             Requires Windows Server 2012 R2 Full install
-        
+        #>
         WindowsFeature RSATDFSMgmtConInstall
         {
             Ensure = 'Present'
@@ -153,7 +145,7 @@ Configuration Example
         } # End of RGPublic Resource
     } # End of Node
 } # End of Configuration
-````
+```
 
 ### Example 3
 
@@ -163,15 +155,11 @@ will be set on the Software folder and it will be set to exclude the directory T
 replication. The resource group topology is left set to 'Manual' so that the replication
 group connections can be defined.
 
-````powershell
-Configuration Example
+```powershell
+Configuration DFSReplicationGroup_Complete_Config
 {
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter()]
         [PSCredential]
         $Credential
@@ -179,12 +167,12 @@ Configuration Example
 
     Import-DscResource -Module DFSDsc
 
-    Node $NodeName
+    Node localhost
     {
-        
+        <#
             Install the Prerequisite features first
             Requires Windows Server 2012 R2 Full install
-        
+        #>
         WindowsFeature RSATDFSMgmtConInstall
         {
             Ensure = 'Present'
@@ -253,5 +241,108 @@ Configuration Example
         } # End of RGPublicSoftwareFS2 Resource
     } # End of Node
 } # End of Configuration
-````
+```
+
+### Example 4
+
+Create a Hub and Spoke style DFS Replication Group called WebSite
+containing one Hub member and one or more Spoke members. The name of
+the Hub computer is passed in the HubComputerName parameter and
+defaults to 'Hub'. The Hub member contains a folder called WebSiteFiles
+with the path 'd:\inetpub\wwwroot\WebSiteFiles'. This path is
+replicated to all members of the SpokeComputerName parameter array
+into the 'd:\inetpub\wwwroot\WebSiteFiles' folder. The spoke
+computers are passed in the SpokeComputerName parameter and
+defaults to 'Spoke1', 'Spoke2' and 'Spoke3'.
+
+```powershell
+Configuration DFSReplicationGroup_HubAndSpoke_Config
+{
+    param
+    (
+        [Parameter()]
+        [PSCredential]
+        $Credential,
+
+        [Parameter()]
+        [System.String]
+        $HubComputerName = 'Hub',
+
+        [Parameter()]
+        [System.String[]]
+        $SpokeComputerName = @('Spoke1','Spoke2','Spoke3')
+    )
+
+    Import-DscResource -Module DFSDsc
+
+    Node localhost
+    {
+        <#
+            Install the Prerequisite features first
+            Requires Windows Server 2012 R2 Full install
+        #>
+        WindowsFeature RSATDFSMgmtConInstall
+        {
+            Ensure = 'Present'
+            Name = 'RSAT-DFS-Mgmt-Con'
+        }
+
+        # Configure the Replication Group
+        DFSReplicationGroup RGWebSite
+        {
+            GroupName = 'WebSite'
+            Description = 'Files for web server'
+            Ensure = 'Present'
+            Members = @() + $HubComputerName + $SpokeComputerName
+            Folders = 'WebSiteFiles'
+            PSDSCRunAsCredential = $Credential
+            DependsOn = '[WindowsFeature]RSATDFSMgmtConInstall'
+        } # End of RGWebSite Resource
+
+        DFSReplicationGroupFolder RGWebSiteFolder
+        {
+            GroupName = 'WebSite'
+            FolderName = 'WebSiteFiles'
+            Description = 'DFS Share for replicating web site files'
+            PSDSCRunAsCredential = $Credential
+            DependsOn = '[DFSReplicationGroup]RGWebSite'
+        } # End of RGWebSiteFolder Resource
+
+        DFSReplicationGroupMembership RGWebSiteMembershipHub
+        {
+            GroupName = 'WebSite'
+            FolderName = 'WebSiteFiles'
+            ComputerName = $HubComputerName
+            ContentPath = 'd:\inetpub\wwwroot\WebSiteFiles'
+            PrimaryMember = $true
+            PSDSCRunAsCredential = $Credential
+            DependsOn = '[DFSReplicationGroupFolder]RGWebSiteFolder'
+        } # End of RGWebSiteMembershipHub Resource
+
+        # Configure the connection and membership for each Spoke
+        foreach ($spoke in $SpokeComputerName)
+        {
+            DFSReplicationGroupConnection "RGWebSiteConnection$spoke"
+            {
+                GroupName = 'WebSite'
+                Ensure = 'Present'
+                SourceComputerName = $HubComputerName
+                DestinationComputerName = $spoke
+                PSDSCRunAsCredential = $Credential
+                DependsOn = '[DFSReplicationGroupFolder]RGWebSiteFolder'
+            } # End of RGWebSiteConnection$spoke Resource
+
+            DFSReplicationGroupMembership "RGWebSiteMembership$spoke"
+            {
+                GroupName = 'WebSite'
+                FolderName = 'WebSiteFiles'
+                ComputerName = $spoke
+                ContentPath = 'd:\inetpub\wwwroot\WebSiteFiles'
+                PSDSCRunAsCredential = $Credential
+                DependsOn = "[DFSReplicationGroupConnection]RGWebSiteConnection$spoke"
+            } # End of RGWebSiteMembership$spoke Resource
+        }
+    } # End of Node
+} # End of Configuration
+```
 

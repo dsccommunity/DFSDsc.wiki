@@ -29,15 +29,11 @@ Create an AD Domain V2 based DFS namespace called software in the domain contoso
 a three targets on the servers ca-fileserver, ma-fileserver and ny-fileserver. It also
 creates a IT folder in each namespace.
 
-````powershell
-Configuration Example
+```powershell
+Configuration DFSNamespaceFolder_Domain_MultipleTarget_Config
 {
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter()]
         [PSCredential]
         $Credential
@@ -45,12 +41,12 @@ Configuration Example
 
     Import-DscResource -ModuleName 'DFSDsc'
 
-    Node $NodeName
+    Node localhost
     {
-        
+        <#
             Install the Prerequisite features first
             Requires Windows Server 2012 R2 Full install
-        
+        #>
         WindowsFeature RSATDFSMgmtConInstall
         {
             Ensure = 'Present'
@@ -123,7 +119,7 @@ Configuration Example
         } # End of DFSNamespaceFolder Resource
     }
 }
-````
+```
 
 ### Example 2
 
@@ -131,15 +127,11 @@ Create an AD Domain V2 based DFS namespace called departments in the domain cont
 with a single root target on the computer fs_1. Two sub-folders are defined under the
 departments folder with targets that direct to shares on servers fs_3 and fs_8.
 
-````powershell
-Configuration Example
+```powershell
+Configuration DFSNamespaceFolder_Domain_SingleTarget_Config
 {
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter()]
         [PSCredential]
         $Credential
@@ -147,12 +139,12 @@ Configuration Example
 
     Import-DscResource -ModuleName 'DFSDsc'
 
-    Node $NodeName
+    Node localhost
     {
-        
+        <#
             Install the Prerequisite features first
             Requires Windows Server 2012 R2 Full install
-        
+        #>
         WindowsFeature RSATDFSMgmtConInstall
         {
             Ensure = 'Present'
@@ -199,7 +191,7 @@ Configuration Example
         } # End of DFSNamespaceFolder Resource
     }
 }
-````
+```
 
 ### Example 3
 
@@ -207,15 +199,11 @@ Create a standalone DFS namespace using FQDN called public on the server
 fileserver1.contoso.com. A sub-folder called brochures is also created in
 this namespace that targets the \\fileserver2.contoso.com\brochures share.
 
-````powershell
-Configuration Example
+```powershell
+Configuration DFSNamespaceFolder_Standalone_FQDN_Config
 {
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter()]
         [PSCredential]
         $Credential
@@ -223,12 +211,12 @@ Configuration Example
 
     Import-DscResource -ModuleName 'DFSDsc'
 
-    Node $NodeName
+    Node localhost
     {
-        
+        <#
             Install the Prerequisite features first
             Requires Windows Server 2012 R2 Full install
-        
+        #>
         WindowsFeature RSATDFSMgmtConInstall
         {
             Ensure = 'Present'
@@ -271,7 +259,7 @@ Configuration Example
         } # End of DFSNamespaceFolder Resource
     }
 }
-````
+```
 
 ### Example 4
 
@@ -279,15 +267,11 @@ Create a standalone DFS namespace called public on the server fileserver1. A nam
 folder called brochures is also created in this namespace that targets the
 \\fileserver2\brochures share.
 
-````powershell
-Configuration Example
+```powershell
+Configuration DFSNamespaceFolder_Standalone_Config
 {
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter()]
         [PSCredential]
         $Credential
@@ -295,12 +279,12 @@ Configuration Example
 
     Import-DscResource -ModuleName 'DFSDsc'
 
-    Node $NodeName
+    Node localhost
     {
-        
+        <#
             Install the Prerequisite features first
             Requires Windows Server 2012 R2 Full install
-        
+        #>
         WindowsFeature RSATDFSMgmtConInstall
         {
             Ensure = 'Present'
@@ -335,5 +319,5 @@ Configuration Example
         } # End of DFSNamespaceFolder Resource
     }
 }
-````
+```
 
