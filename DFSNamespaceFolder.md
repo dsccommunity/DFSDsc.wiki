@@ -1,19 +1,19 @@
-﻿# DFSNamespaceFolder
+# DFSNamespaceFolder
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Path** | Key | String | Specifies a path for the root of a DFS namespace. ||
-| **TargetPath** | Key | String | Specifies a path for a root target of the DFS namespace. ||
-| **Ensure** | Required | String | Specifies if the DFS Namespace root should exist. |Present, Absent|
-| **Description** | Write | String | The description of the DFS Namespace. ||
-| **EnableInsiteReferrals** | Write | Boolean | Indicates whether a DFS namespace server provides a client only with referrals that are in the same site as the client. ||
-| **EnableTargetFailback** | Write | Boolean | Indicates whether a DFS namespace uses target failback. ||
-| **ReferralPriorityClass** | Write | String | Specifies the target priority class for a DFS namespace root. |Global-High, SiteCost-High, SiteCost-Normal, SiteCost-Low, Global-Low|
-| **ReferralPriorityRank** | Write | Uint32 | Specifies the priority rank, as an integer, for a root target of the DFS namespace. ||
-| **TimeToLiveSec** | Write | Uint32 | Specifies a TTL interval, in seconds, for referrals. ||
-| **State** | Read | String |  ||
+| **Path** | Key | String | Specifies a path for the root of a DFS namespace. | |
+| **TargetPath** | Key | String | Specifies a path for a root target of the DFS namespace. | |
+| **Ensure** | Required | String | Specifies if the DFS Namespace root should exist. | `Present`, `Absent` |
+| **Description** | Write | String | The description of the DFS Namespace. | |
+| **EnableInsiteReferrals** | Write | Boolean | Indicates whether a DFS namespace server provides a client only with referrals that are in the same site as the client. | |
+| **EnableTargetFailback** | Write | Boolean | Indicates whether a DFS namespace uses target failback. | |
+| **ReferralPriorityClass** | Write | String | Specifies the target priority class for a DFS namespace root. | `Global-High`, `SiteCost-High`, `SiteCost-Normal`, `SiteCost-Low`, `Global-Low` |
+| **ReferralPriorityRank** | Write | UInt32 | Specifies the priority rank, as an integer, for a root target of the DFS namespace. | |
+| **TimeToLiveSec** | Write | UInt32 | Specifies a TTL interval, in seconds, for referrals. | |
+| **State** | Read | String | | |
 
 ## Description
 

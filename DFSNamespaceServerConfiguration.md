@@ -1,13 +1,13 @@
-﻿# DFSNamespaceServerConfiguration
+# DFSNamespaceServerConfiguration
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes'. |Yes|
-| **LdapTimeoutSec** | Write | Uint32 | Specifies a time-out value, in seconds, for Lightweight Directory Access Protocol (LDAP) requests for the DFS namespace server. ||
-| **SyncIntervalSec** | Write | Uint32 | This interval controls how often domain-based DFS namespace root servers and domain controllers connect to the PDC emulator to get updates of DFS namespace metadata. ||
-| **UseFQDN** | Write | Boolean | Indicates whether a DFS namespace server uses FQDNs in referrals. ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes'. | `Yes` |
+| **LdapTimeoutSec** | Write | UInt32 | Specifies a time-out value, in seconds, for Lightweight Directory Access Protocol (LDAP) requests for the DFS namespace server. | |
+| **SyncIntervalSec** | Write | UInt32 | This interval controls how often domain-based DFS namespace root servers and domain controllers connect to the PDC emulator to get updates of DFS namespace metadata. | |
+| **UseFQDN** | Write | Boolean | Indicates whether a DFS namespace server uses FQDNs in referrals. | |
 
 ## Description
 

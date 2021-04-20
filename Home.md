@@ -1,12 +1,14 @@
 # Welcome to the DFSDsc wiki
 
+<sup>*DFSDsc v4.5.0-preview0001*</sup>
+
 Here you will find all the information you need to make use of the DFSDsc
 DSC resources, including details of the resources that are available, current
 capabilities and known issues, and information to help plan a DSC based
 implementation of DFSDsc.
 
 Please leave comments, feature requests, and bug reports in then
-[issues section](../issues) for this module.
+[issues section](https://github.com/dsccommunity/DFSDsc/issues) for this module.
 
 ## Getting started
 
@@ -28,12 +30,6 @@ DSC resources available:
 Get-DscResource -Module DFSDsc
 ```
 
-## Included resources
+## Change Log
 
-- [DFSNamespaceFolder](DFSNamespaceFolder)
-- [DFSNamespaceRoot](DFSNamespaceRoot)
-- [DFSNamespaceServerConfiguration](DFSNamespaceServerConfiguration)
-- [DFSReplicationGroup](DFSReplicationGroup)
-- [DFSReplicationGroupConnection](DFSReplicationGroupConnection)
-- [DFSReplicationGroupFolder](DFSReplicationGroupFolder)
-- [DFSReplicationGroupMembership](DFSReplicationGroupMembership)
+A full list of changes in each version can be found in the [change log](https://github.com/dsccommunity/DFSDsc/blob/main/CHANGELOG.md).

@@ -1,17 +1,17 @@
-﻿# DFSReplicationGroupConnection
+# DFSReplicationGroupConnection
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **GroupName** | Key | String | The name of the DFS Replication Group. ||
-| **SourceComputerName** | Key | String | The name of the Replication Group source computer for the connection. This can be specified using either the ComputerName or FQDN name for the member. If an FQDN name is used and the DomainName parameter is set, the FQDN domain name must match. ||
-| **DestinationComputerName** | Key | String | The name of the Replication Group destination computer for the connection. This can be specified using either the ComputerName or FQDN name for the member. If an FQDN name is used and the DomainName parameter is set, the FQDN domain name must match. ||
-| **Ensure** | Required | String | Specifies whether the DSF Replication Group connection should exist. |Present, Absent|
-| **Description** | Write | String | A description for the DFS Replication Group connection. ||
-| **EnsureEnabled** | Write | String | Ensures that connection is either Enabled or Disabled. |Enabled, Disabled|
-| **EnsureRDCEnabled** | Write | String | Ensures remote differential compression is Enabled or Disabled. |Enabled, Disabled|
-| **DomainName** | Write | String | The name of the AD Domain the DFS Replication Group connection should be in. ||
+| **GroupName** | Key | String | The name of the DFS Replication Group. | |
+| **SourceComputerName** | Key | String | The name of the Replication Group source computer for the connection. This can be specified using either the ComputerName or FQDN name for the member. If an FQDN name is used and the DomainName parameter is set, the FQDN domain name must match. | |
+| **DestinationComputerName** | Key | String | The name of the Replication Group destination computer for the connection. This can be specified using either the ComputerName or FQDN name for the member. If an FQDN name is used and the DomainName parameter is set, the FQDN domain name must match. | |
+| **Ensure** | Required | String | Specifies whether the DSF Replication Group connection should exist. | `Present`, `Absent` |
+| **Description** | Write | String | A description for the DFS Replication Group connection. | |
+| **EnsureEnabled** | Write | String | Ensures that connection is either Enabled or Disabled. | `Enabled`, `Disabled` |
+| **EnsureRDCEnabled** | Write | String | Ensures remote differential compression is Enabled or Disabled. | `Enabled`, `Disabled` |
+| **DomainName** | Write | String | The name of the AD Domain the DFS Replication Group connection should be in. | |
 
 ## Description
 

@@ -1,19 +1,19 @@
-﻿# DFSReplicationGroupMembership
+# DFSReplicationGroupMembership
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **GroupName** | Key | String | The name of the DFS Replication Group. ||
-| **FolderName** | Key | String | The name of the DFS Replication Group Folder. ||
-| **ComputerName** | Key | String | The computer name of the Replication Group member. This can be specified using either the ComputerName or FQDN name for the member. If an FQDN name is used and the DomainName parameter is set, the FQDN domain name must match. ||
-| **ContentPath** | Write | String | The local content path for the DFS Replication Group Folder. ||
-| **StagingPath** | Write | String | The local staging path for the DFS Replication Group Folder. ||
-| **StagingPathQuotaInMB** | Write | UInt32 | The staging path quota size in MB for the DFS Replication Group Folder. ||
-| **ConflictAndDeletedPath** | Read | String | The local content and deleted path for the DFS Replication Group Folder. ||
-| **ReadOnly** | Write | Boolean | Specify if this content path should be read only. ||
-| **PrimaryMember** | Write | Boolean | Used to configure this as the Primary Member. Every folder must have at least one primary member for initial replication to take place. ||
-| **DomainName** | Write | String | The name of the AD Domain the DFS Replication Group this replication group is in. ||
+| **GroupName** | Key | String | The name of the DFS Replication Group. | |
+| **FolderName** | Key | String | The name of the DFS Replication Group Folder. | |
+| **ComputerName** | Key | String | The computer name of the Replication Group member. This can be specified using either the ComputerName or FQDN name for the member. If an FQDN name is used and the DomainName parameter is set, the FQDN domain name must match. | |
+| **ContentPath** | Write | String | The local content path for the DFS Replication Group Folder. | |
+| **StagingPath** | Write | String | The local staging path for the DFS Replication Group Folder. | |
+| **StagingPathQuotaInMB** | Write | UInt32 | The staging path quota size in MB for the DFS Replication Group Folder. | |
+| **ConflictAndDeletedPath** | Read | String | The local content and deleted path for the DFS Replication Group Folder. | |
+| **ReadOnly** | Write | Boolean | Specify if this content path should be read only. | |
+| **PrimaryMember** | Write | Boolean | Used to configure this as the Primary Member. Every folder must have at least one primary member for initial replication to take place. | |
+| **DomainName** | Write | String | The name of the AD Domain the DFS Replication Group this replication group is in. | |
 
 ## Description
 

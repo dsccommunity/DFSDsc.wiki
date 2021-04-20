@@ -1,16 +1,16 @@
-﻿# DFSReplicationGroupFolder
+# DFSReplicationGroupFolder
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **GroupName** | Key | String | The name of the DFS Replication Group. ||
-| **FolderName** | Key | String | The name of the DFS Replication Group Folder. ||
-| **Description** | Write | String | A description for the DFS Replication Group Folder. ||
-| **FilenameToExclude** | Write | String[] | An array of file names to exclude from replication. ||
-| **DirectoryNameToExclude** | Write | String[] | An array of directory names to exclude from replication. ||
-| **DfsnPath** | Write | String | The DFS Namespace Path to this Replication Group folder is mapped to. This does NOT create the Namespace folders, it only sets the name in the folder object. ||
-| **DomainName** | Write | String | The name of the AD Domain the DFS Replication Group Folder will be in. ||
+| **GroupName** | Key | String | The name of the DFS Replication Group. | |
+| **FolderName** | Key | String | The name of the DFS Replication Group Folder. | |
+| **Description** | Write | String | A description for the DFS Replication Group Folder. | |
+| **FilenameToExclude** | Write | StringArray[] | An array of file names to exclude from replication. | |
+| **DirectoryNameToExclude** | Write | StringArray[] | An array of directory names to exclude from replication. | |
+| **DfsnPath** | Write | String | The DFS Namespace Path to this Replication Group folder is mapped to. This does NOT create the Namespace folders, it only sets the name in the folder object. | |
+| **DomainName** | Write | String | The name of the AD Domain the DFS Replication Group Folder will be in. | |
 
 ## Description
 
