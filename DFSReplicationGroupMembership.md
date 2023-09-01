@@ -7,12 +7,17 @@
 | **GroupName** | Key | String | The name of the DFS Replication Group. | |
 | **FolderName** | Key | String | The name of the DFS Replication Group Folder. | |
 | **ComputerName** | Key | String | The computer name of the Replication Group member. This can be specified using either the ComputerName or FQDN name for the member. If an FQDN name is used and the DomainName parameter is set, the FQDN domain name must match. | |
+| **EnsureEnabled** | Write | String | Ensures that membership is either Enabled or Disabled. | `Enabled`, `Disabled` |
 | **ContentPath** | Write | String | The local content path for the DFS Replication Group Folder. | |
 | **StagingPath** | Write | String | The local staging path for the DFS Replication Group Folder. | |
 | **StagingPathQuotaInMB** | Write | UInt32 | The staging path quota size in MB for the DFS Replication Group Folder. | |
+| **MinimumFileStagingSize** | Write | String | The minimum file size that DFS Replication stages during outbound replication. | `Size256KB`, `Size512KB`, `Size1MB`, `Size2MB`, `Size4MB`, `Size8MB`, `Size16MB`, `Size32MB`, `Size64MB`, `Size128MB`, `Size256MB`, `Size512MB`, `Size1GB`, `Size2GB`, `Size4GB`, `Size8GB`, `Size16GB`, `Size32GB`, `Size64GB`, `Size128GB`, `Size256GB`, `Size512GB`, `Size1TB`, `Size2TB`, `Size4TB`, `Size8TB`, `Size16TB`, `Size32TB`, `Size64TB`, `Size128TB`, `Size256TB`, `Size512TB` |
 | **ConflictAndDeletedPath** | Read | String | The local content and deleted path for the DFS Replication Group Folder. | |
+| **ConflictAndDeletedQuotaInMB** | Write | UInt32 | The local conflict and deleted path quota size in MB. | |
 | **ReadOnly** | Write | Boolean | Specify if this content path should be read only. | |
+| **RemoveDeletedFiles** | Write | Boolean | Specify if a member computer deletes files and folders immediately following inbound replication. | |
 | **PrimaryMember** | Write | Boolean | Used to configure this as the Primary Member. Every folder must have at least one primary member for initial replication to take place. | |
+| **DfsnPath** | Write | String | Specify the DFS Namespace folder path of the membership. This value does not affect replication. | |
 | **DomainName** | Write | String | The name of the AD Domain the DFS Replication Group this replication group is in. | |
 
 ## Description

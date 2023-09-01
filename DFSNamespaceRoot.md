@@ -6,7 +6,8 @@
 | --- | --- | --- | --- | --- |
 | **Path** | Key | String | Specifies a path for the root of a DFS namespace. | |
 | **TargetPath** | Key | String | Specifies a path for a root target of the DFS namespace. | |
-| **Ensure** | Required | String | Specifies if the DFS Namespace root should exist. | `Present`, `Absent` |
+| **Ensure** | Write | String | Specifies if the DFS Namespace root should exist. | `Present`, `Absent` |
+| **TargetState** | Write | String | Specifies the state of the DFS namespace root target. | `Offline`, `Online` |
 | **Type** | Required | String | Specifies the type of a DFS namespace as a Type object. | `Standalone`, `DomainV1`, `DomainV2` |
 | **Description** | Write | String | The description of the DFS Namespace. | |
 | **EnableSiteCosting** | Write | Boolean | Indicates whether a DFS namespace uses cost-based selection. | |
@@ -30,8 +31,8 @@ itself will be removed.
 ### Example 1
 
 Create an AD Domain V2 based DFS namespace called software in the domain contoso.com with
-a three targets on the servers ca-fileserver, ma-fileserver and ny-fileserver. It also
-creates a IT folder in each namespace.
+four targets on the servers ca-fileserver, ma-fileserver, ny-fileserver01 and ny-filerserver02. It also
+creates a IT folder in each namespace. The ny-fileserver02 IT folder target's state is configured to be offline.
 
 ```powershell
 Configuration DFSNamespaceRoot_Domain_MultipleTarget_Config
@@ -113,11 +114,21 @@ Configuration DFSNamespaceRoot_Domain_MultipleTarget_Config
             PsDscRunAsCredential = $Credential
         } # End of DFSNamespaceFolder Resource
 
-        DFSNamespaceFolder DFSNamespaceFolder_Domain_SoftwareIT_NY
+        DFSNamespaceFolder DFSNamespaceFolder_Domain_SoftwareIT_NY_01
         {
             Path                 = '\\contoso.com\software\it'
-            TargetPath           = '\\ny-fileserver\it'
+            TargetPath           = '\\ny-fileserver01\it'
             Ensure               = 'Present'
+            Description          = 'AD Domain based DFS namespace for storing IT specific software installers'
+            PsDscRunAsCredential = $Credential
+        } # End of DFSNamespaceFolder Resource
+
+        DFSNamespaceFolder DFSNamespaceFolder_Domain_SoftwareIT_NY02
+        {
+            Path                 = '\\contoso.com\software\it'
+            TargetPath           = '\\ny-fileserver02\it'
+            Ensure               = 'Present'
+            TargetState          = 'Offline'
             Description          = 'AD Domain based DFS namespace for storing IT specific software installers'
             PsDscRunAsCredential = $Credential
         } # End of DFSNamespaceFolder Resource
