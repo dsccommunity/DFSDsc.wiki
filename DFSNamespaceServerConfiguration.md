@@ -7,6 +7,9 @@
 | **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes'. | `Yes` |
 | **LdapTimeoutSec** | Write | UInt32 | Specifies a time-out value, in seconds, for Lightweight Directory Access Protocol (LDAP) requests for the DFS namespace server. | |
 | **SyncIntervalSec** | Write | UInt32 | This interval controls how often domain-based DFS namespace root servers and domain controllers connect to the PDC emulator to get updates of DFS namespace metadata. | |
+| **EnableSiteCostedReferrals** | Write | Boolean | Indicates whether the server can use cost-based selection. Only supported for domain-based DFS namespace servers. | |
+| **EnableInsiteReferrals** | Write | Boolean | Indicates whether this server provides only in-site referrals. Only supported for domain-based DFS namespace servers. | |
+| **PreferLogonDC** | Write | Boolean | Indicates whether to prefer the logon domain controller in referrals. Only supported for domain-based DFS namespace servers. | |
 | **UseFQDN** | Write | Boolean | Indicates whether a DFS namespace server uses FQDNs in referrals. | |
 
 ## Description
