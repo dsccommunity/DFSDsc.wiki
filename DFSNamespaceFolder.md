@@ -14,7 +14,7 @@
 | **ReferralPriorityClass** | Write | String | Specifies the target priority class for a DFS namespace root. | `Global-High`, `SiteCost-High`, `SiteCost-Normal`, `SiteCost-Low`, `Global-Low` |
 | **ReferralPriorityRank** | Write | UInt32 | Specifies the priority rank, as an integer, for a root target of the DFS namespace. | |
 | **TimeToLiveSec** | Write | UInt32 | Specifies a TTL interval, in seconds, for referrals. | |
-| **State** | Read | String | | |
+| **State** | Write | String | Specifies the state of the DFS namespace folder. | `Offline`, `Online` |
 
 ## Description
 
@@ -65,6 +65,7 @@ Configuration DFSNamespaceFolder_Domain_MultipleTarget_Config
         DFSNamespaceRoot DFSNamespaceRoot_Domain_Software_CA
         {
             Path                 = '\\contoso.com\software'
+            State                = 'Online'
             TargetPath           = '\\ca-fileserver\software'
             Ensure               = 'Present'
             Type                 = 'DomainV2'
@@ -75,6 +76,7 @@ Configuration DFSNamespaceFolder_Domain_MultipleTarget_Config
         DFSNamespaceRoot DFSNamespaceRoot_Domain_Software_MA
         {
             Path                 = '\\contoso.com\software'
+            State                = 'Online'
             TargetPath           = '\\ma-fileserver\software'
             Ensure               = 'Present'
             Type                 = 'DomainV2'
@@ -85,6 +87,7 @@ Configuration DFSNamespaceFolder_Domain_MultipleTarget_Config
         DFSNamespaceRoot DFSNamespaceRoot_Domain_Software_NY_01
         {
             Path                 = '\\contoso.com\software'
+            State                = 'Online'
             TargetPath           = '\\ny-fileserver01\software'
             Ensure               = 'Present'
             Type                 = 'DomainV2'
@@ -95,6 +98,7 @@ Configuration DFSNamespaceFolder_Domain_MultipleTarget_Config
         DFSNamespaceRoot DFSNamespaceRoot_Domain_Software_NY_02
         {
             Path                 = '\\contoso.com\software'
+            State                = 'Online'
             TargetPath           = '\\ny-fileserver02\software'
             TargetState          = 'Offline'
             Ensure               = 'Present'
@@ -107,6 +111,7 @@ Configuration DFSNamespaceFolder_Domain_MultipleTarget_Config
         DFSNamespaceFolder DFSNamespaceFolder_Domain_SoftwareIT_CA
         {
             Path                 = '\\contoso.com\software\it'
+            State                = 'Online'
             TargetPath           = '\\ca-fileserver\it'
             Ensure               = 'Present'
             Description          = 'AD Domain based DFS namespace for storing IT specific software installers'
@@ -116,6 +121,7 @@ Configuration DFSNamespaceFolder_Domain_MultipleTarget_Config
         DFSNamespaceFolder DFSNamespaceFolder_Domain_SoftwareIT_MA
         {
             Path                 = '\\contoso.com\software\it'
+            State                = 'Online'
             TargetPath           = '\\ma-fileserver\it'
             Ensure               = 'Present'
             Description          = 'AD Domain based DFS namespace for storing IT specific software installers'
@@ -125,6 +131,7 @@ Configuration DFSNamespaceFolder_Domain_MultipleTarget_Config
         DFSNamespaceFolder DFSNamespaceFolder_Domain_SoftwareIT_NY_01
         {
             Path                 = '\\contoso.com\software\it'
+            State                = 'Online'
             TargetPath           = '\\ny-fileserver01\it'
             Ensure               = 'Present'
             Description          = 'AD Domain based DFS namespace for storing IT specific software installers'
@@ -134,6 +141,7 @@ Configuration DFSNamespaceFolder_Domain_MultipleTarget_Config
         DFSNamespaceFolder DFSNamespaceFolder_Domain_SoftwareIT_NY_02
         {
             Path                 = '\\contoso.com\software\it'
+            State                = 'Online'
             TargetPath           = '\\ny-fileserver02\it'
             Ensure               = 'Present'
             TargetState          = 'Offline'
