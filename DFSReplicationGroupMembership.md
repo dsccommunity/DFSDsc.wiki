@@ -16,7 +16,7 @@
 | **ConflictAndDeletedQuotaInMB** | Write | UInt32 | The local conflict and deleted path quota size in MB. | |
 | **ReadOnly** | Write | Boolean | Specify if this content path should be read only. | |
 | **RemoveDeletedFiles** | Write | Boolean | Specify if a member computer deletes files and folders immediately following inbound replication. | |
-| **PrimaryMember** | Write | Boolean | Used to configure this as the Primary Member. Every folder must have at least one primary member for initial replication to take place. | |
+| **PrimaryMember** | Write | Boolean | Used to configure this as the Primary Member. Every folder must have at least one primary member for initial replication to take place. Only set during initial creation of membership. | |
 | **DfsnPath** | Write | String | Specify the DFS Namespace folder path of the membership. This value does not affect replication. | |
 | **DomainName** | Write | String | The name of the AD Domain the DFS Replication Group this replication group is in. | |
 
@@ -27,6 +27,9 @@ usually used to set the **ContentPath** for each Replication Group folder on eac
 Member computer. It can also be used to set additional properties of the Membership.
 This resource shouldn't be used for folders where the Content Path is set in the
 DFSReplicationGroup.
+
+> Note: The PrimaryMember flag is automatically cleared by DFS once an initial
+> replication sync takes place, so is not tested by this resource.
 
 ## Examples
 
