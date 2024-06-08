@@ -1,5 +1,7 @@
-# DFSDsc Module
- 
+﻿[Home](Home)
+
+### General
+
 - [DFSNamespaceFolder](DFSNamespaceFolder)
 - [DFSNamespaceRoot](DFSNamespaceRoot)
 - [DFSNamespaceServerConfiguration](DFSNamespaceServerConfiguration)
@@ -8,5 +10,3 @@
 - [DFSReplicationGroupFolder](DFSReplicationGroupFolder)
 - [DFSReplicationGroupMember](DFSReplicationGroupMember)
 - [DFSReplicationGroupMembership](DFSReplicationGroupMembership)
-- [Home](Home)
-- [Running-Gulp-based-tests](Running-Gulp-based-tests)
