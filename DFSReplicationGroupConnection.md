@@ -1,19 +1,17 @@
-# DFSReplicationGroupConnection
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
+| **DestinationComputerName** | Key | String | The name of the Replication Group destination computer for the connection. This can be specified using either the ComputerName or FQDN name for the member. If an FQDN name is used and the DomainName parameter is set, the FQDN domain name must match. | |
 | **GroupName** | Key | String | The name of the DFS Replication Group. | |
 | **SourceComputerName** | Key | String | The name of the Replication Group source computer for the connection. This can be specified using either the ComputerName or FQDN name for the member. If an FQDN name is used and the DomainName parameter is set, the FQDN domain name must match. | |
-| **DestinationComputerName** | Key | String | The name of the Replication Group destination computer for the connection. This can be specified using either the ComputerName or FQDN name for the member. If an FQDN name is used and the DomainName parameter is set, the FQDN domain name must match. | |
-| **Ensure** | Write | String | Specifies whether the DFS Replication Group connection should exist. | `Present`, `Absent` |
 | **Description** | Write | String | A description for the DFS Replication Group connection. | |
+| **DomainName** | Write | String | The name of the AD Domain the DFS Replication Group connection should be in. | |
+| **Ensure** | Write | String | Specifies whether the DFS Replication Group connection should exist. | `Present`, `Absent` |
+| **EnsureCrossFileRDCEnabled** | Write | String | Ensures cross-file similarity remote differential compression is Enabled or Disabled. | `Enabled`, `Disabled` |
 | **EnsureEnabled** | Write | String | Ensures that connection is either Enabled or Disabled. | `Enabled`, `Disabled` |
 | **EnsureRDCEnabled** | Write | String | Ensures remote differential compression is Enabled or Disabled. | `Enabled`, `Disabled` |
-| **EnsureCrossFileRDCEnabled** | Write | String | Ensures cross-file similarity remote differential compression is Enabled or Disabled. | `Enabled`, `Disabled` |
 | **MinimumRDCFileSizeInKB** | Write | UInt32 | The file size threshold for RDC to apply in KB. | |
-| **DomainName** | Write | String | The name of the AD Domain the DFS Replication Group connection should be in. | |
 
 ## Description
 
@@ -221,4 +219,6 @@ Configuration DFSReplicationGroupConnection_HubAndSpoke_Config
     } # End of Node
 } # End of Configuration
 ```
+
+
 

@@ -1,14 +1,12 @@
-# DFSReplicationGroupMember
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **GroupName** | Key | String | The name of the DFS Replication Group. | |
-| **Ensure** | Write | String | Specifies whether the DFS Replication Group member should exist. | `Present`, `Absent` |
 | **ComputerName** | Key | String | The computer name of the Replication Group member. This can be specified using either the ComputerName or FQDN name for the member. If an FQDN name is used and the DomainName parameter is set, the FQDN domain name must match. | |
+| **GroupName** | Key | String | The name of the DFS Replication Group. | |
 | **Description** | Write | String | A description for the DFS Replication Group member. | |
 | **DomainName** | Write | String | The name of the AD Domain the DFS Replication Group this replication group is in. | |
+| **Ensure** | Write | String | Specifies whether the DFS Replication Group member should exist. | `Present`, `Absent` |
 
 ## Description
 
@@ -125,4 +123,6 @@ Configuration DFSReplicationGroupMember_Simple_Config
     } # End of Node
 } # End of Configuration
 ```
+
+
 

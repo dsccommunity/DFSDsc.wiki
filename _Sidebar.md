@@ -1,6 +1,6 @@
 ﻿[Home](Home)
 
-### General
+### Resources
 
 - [DFSNamespaceFolder](DFSNamespaceFolder)
 - [DFSNamespaceRoot](DFSNamespaceRoot)

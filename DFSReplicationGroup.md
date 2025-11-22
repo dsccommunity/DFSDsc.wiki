@@ -1,17 +1,15 @@
-# DFSReplicationGroup
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **GroupName** | Key | String | The name of the DFS Replication Group. | |
-| **Ensure** | Write | String | Specifies whether the DFS Replication Group should exist. | `Present`, `Absent` |
-| **Description** | Write | String | A description for the DFS Replication Group. | |
-| **Members** | Write | StringArray[] | A list of computers that are members of this Replication Group. These can be specified using either the ComputerName or FQDN name for each member. These may alternatively be defined separately through the DFSReplicationGroupMember resource - NB do NOT use both methods in the same configuration to avoid config flapping. If an FQDN name is used and the DomainName parameter is set, the FQDN domain name must match. | |
-| **Folders** | Write | StringArray[] | A list of folders that are replicated in this Replication Group. | |
-| **Topology** | Write | String | This allows a replication topology to assign to the Replication Group. It defaults to Manual, which will not automatically create a topology. If set to Fullmesh, a full mesh topology between all members will be created. | `Fullmesh`, `Manual` |
 | **ContentPaths** | Write | StringArray[] | An array of DFS Replication Group Content Paths to use for each of the Folders. This can have one entry for each Folder in the Folders parameter and should be set in th same order. If any entry is not blank then the Content Paths will need to be set manually by using the DFSReplicationGroupMembership resource. | |
+| **Description** | Write | String | A description for the DFS Replication Group. | |
 | **DomainName** | Write | String | The AD domain the Replication Group should created in. | |
+| **Ensure** | Write | String | Specifies whether the DFS Replication Group should exist. | `Present`, `Absent` |
+| **Folders** | Write | StringArray[] | A list of folders that are replicated in this Replication Group. | |
+| **Members** | Write | StringArray[] | A list of computers that are members of this Replication Group. These can be specified using either the ComputerName or FQDN name for each member. These may alternatively be defined separately through the DFSReplicationGroupMember resource - NB do NOT use both methods in the same configuration to avoid config flapping. If an FQDN name is used and the DomainName parameter is set, the FQDN domain name must match. | |
+| **Topology** | Write | String | This allows a replication topology to assign to the Replication Group. It defaults to Manual, which will not automatically create a topology. If set to Fullmesh, a full mesh topology between all members will be created. | `Fullmesh`, `Manual` |
 
 ## Description
 
@@ -452,4 +450,6 @@ Configuration DFSReplicationGroup_Separate_Simple_Config
     } # End of Node
 } # End of Configuration
 ```
+
+
 
